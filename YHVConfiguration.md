@@ -3,14 +3,14 @@ Library is pretty configuration is pretty simple. All configuration can be speci
 ### Properties
 
 ##### [`@property (nonatomic, copy) NSString *cassettesPath`](#property-nonatomic-copy-nsstring-cassettespath)
-Attribute: **Required**
+**_Attribute_**: **Required**
 
 Reference on path where recorded cassettes is stored. This path will be used to compose path to concrete cassette using [cassettePath](#property-nonatomic-copy-nsstring-cassettepath).  
 
 _NOTE:_ It is desirable what this property point to bundle directory (with `.bundle` extension).  
 
 ##### [`@property (nonatomic, copy) NSString *cassettePath`](#property-nonatomic-copy-nsstring-cassettepath)
-Attribute: **Required**
+**_Attribute_**: **Required**
 
 Reference on path where cassette is stored or will be stored (relative to [cassettesPath](#property-nonatomic-copy-nsstring-cassettespath)).  
 
@@ -32,18 +32,21 @@ configuration.hostsFilter = ^BOOL (NSString *host) {
 ```
 
 ##### [`@property (nonatomic, nullable, copy) NSArray *matchers`](#property-nonatomic-nullable-copy-nsarray-matchers)
+**_Default_**: [`YHVMatcher.method`](Matchers#matcher-method), [`YHVMatcher.scheme`](Matchers#matcher-scheme), [`YHVMatcher.host`](Matchers#matcher-host), [`YHVMatcher.port`](Matchers#matcher-port), [`YHVMatcher.path`](Matchers#matcher-path) and [`YHVMatcher.query`](Matchers#matcher-query).
 
 Reference on list of registered matchers which will be used by VCR to identify whether stubbed request can be used instead of original or not.  
 
 Available predefined matchers described in [`YHVMatcher`](Matchers) typedef.  
 
 ##### [`@property (nonatomic, assign) YHVRecordMode recordMode`](#property-nonatomic-assign-yhvrecordmode-recordmode)
+**_Default_**: [`YHVRecordOnce`](Recording-modes#record-once).
 
 Recording mode used to figure out whether request can be stored on cassette at this moment or not.  
 
 Available record modes described in [`YHVRecordMode`](Recording-modes) typedef.  
 
 ##### [`@property (nonatomic, assign) YHVPlaybackMode playbackMode`](#property-nonatomic-assign-yhvplaybackmode-playbackmode)
+**_Default_**: [`YHVChronologicalPlayback`](Playback-modes#playback-chronological).
 
 Playback mode is used to figure out how data should be passed to URL loading system.  
 Response on request is not single entry in cassette and consist from: response instance (`NSHTTPURLResponse`) and response body (`NSData` or `NSError` in case if error happened during request processing). There can be multiple response body entries on cassette in case if body was too big to send it with single packet.  

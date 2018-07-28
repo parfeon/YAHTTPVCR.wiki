@@ -1,4 +1,4 @@
-# YHVRecordMode
+# YHVMatchers
 
 Available request matchers described by `YHVMatchers` typedef.  
 

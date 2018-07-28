@@ -12,8 +12,8 @@ Block signature shown below:
 
 | Name    | Type         | Description |
 |:-------:|:------------:| ----------- |  
-| `request` | NSURLRequest | Reference on request which is about to be sent by user's code. |  
-| `stubRequest` | NSURLRequest | Reference on one of requests from \a cassette against which check should be done. |  
+| `request` | `NSURLRequest` | Reference on request which is about to be sent by user's code. |  
+| `stubRequest` | `NSURLRequest` | Reference on one of requests from \a cassette against which check should be done. |  
 
 #### RETURNS
 

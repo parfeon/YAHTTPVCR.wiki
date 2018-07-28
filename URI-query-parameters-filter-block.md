@@ -5,7 +5,7 @@ This block can be provided during VCR configuration (instead of fixed filter map
 Block signature shown below: 
 
 ```objc
-typedef void(^YHVQueryParametersFilterBlock)(NSURLRequest *request, NSMutableDictionary *queryParameters);
+^(NSURLRequest *request, NSMutableDictionary *queryParameters);
 ```  
 
 #### PARAMETERS

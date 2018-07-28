@@ -12,9 +12,9 @@ Block signature shown below:
 
 | Name    | Type         | Description |
 |:-------:|:------------:| ----------- |  
-| `request` | NSURLRequest | Reference on request (after running [`beforeRecordRequest`](YHVConfiguration#property-nonatomic-copy-yhvbeforerecordrequestblock-beforerecordrequest) which should be stored onto cassette. |  
-| `response` | NSHTTPURLResponse | Reference on response object which provide information about received `data`. |  
-| `data` | NSData |  Reference on actual server response binary data. |  
+| `request` | `NSURLRequest` | Reference on request (after running [`beforeRecordRequest`](YHVConfiguration#property-nonatomic-copy-yhvbeforerecordrequestblock-beforerecordrequest) which should be stored onto cassette. |  
+| `response` | `NSHTTPURLResponse` | Reference on response object which provide information about received `data`. |  
+| `data` | `NSData` |  Reference on actual server response binary data. |  
 
 #### RETURNS 
 

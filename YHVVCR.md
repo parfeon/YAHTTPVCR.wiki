@@ -4,11 +4,11 @@ This is main class which responsible for requests handling and stubbing and impl
 
 ##### [`@property (class, nonatomic, readonly, strong) YHVCassette *cassette`](#property-class-nonatomic-readonly-strong-yhvcassette-cassette)
 
-Reference on cassette which currently inserted into VCR.
+Reference on [cassette](YHVCassette) which currently inserted into VCR.
 
 ##### [`@property (class, nonatomic, readonly, strong) NSDictionary<NSString *, YHVMatcherBlock> *matchers`](#property-class-nonatomic-readonly-strong-nsdictionarynsstring--yhvmatcherblock-matchers)
 
-Reference on map of registered request matchers to their GCD blocks.
+Reference on map of registered request matchers to their [GCD blocks](Request-matcher-block).
 
 #### Methods
 
@@ -27,17 +27,32 @@ NSString *uniquePath = [@[NSTemporaryDirectory(), [NSUUID UUID].UUIDString]
 }];
 ```
 
+#### PARAMETERS
+
+| Name    | Type         | Description |
+|:-------:|:------------:| ----------- |  
+| `configuration` | [`YHVConfiguration`](YHVConfiguration) | Reference on configuration object which can be customized from block before setup completion. |  
+
 ##### [`+ (YHVCassette *)insertCassetteWithPath:(NSString *)path`](#-yhvcassette-insertcassettewithpathnsstring-path)  
 
 Insert new or existing cassette into VCR. This method is shortcut to [`+insertCassetteWithConfigurationL:`](#-yhvcassette-insertcassettewithconfigurationvoidyhvconfiguration-configurationblock) with predefined [cassettePath](#property-nonatomic-copy-nsstring-cassettepath).  
-
-Returns reference on inserted cassette which can be used further in code.
 
 ###### Example
 ```objc
 // Insert cassette restored from JSON.
 YHVCassette *cassette = [YHVVCR insertCassetteWithPath:@"SearchStubCassette"];
 ```
+
+
+#### PARAMETERS
+
+| Name    | Type         | Description |
+|:-------:|:------------:| ----------- |  
+| `path` | `NSString` | Reference on path to cassette inside of cassettes rack ([`cassettesPath`](YHVConfiguration#property-nonatomic-copy-nsstring-cassettespath) property during VCR configuration). |  
+
+#### RETURNS
+
+Returns reference on inserted [cassette](YHVCassette) which can be used further in code.
 
 ##### [`+ (YHVCassette *)insertCassetteWithConfiguration:(void(^)(YHVConfiguration *configuration))block`](#-yhvcassette-insertcassettewithconfigurationvoidyhvconfiguration-configurationblock)  
 
@@ -50,6 +65,16 @@ YHVCassette *cassette = [YHVVCR insertCassetteWithConfiguration:^(YHVConfigurati
     configuration.playbackMode = YHVMomentaryPlayback;
 }];
 ```
+
+#### PARAMETERS
+
+| Name    | Type         | Description |
+|:-------:|:------------:| ----------- |  
+| `configuration` | [`YHVConfiguration`](YHVConfiguration) | Reference on configuration object which can be customized from block before cassette insert completion. |  
+
+#### RETURNS
+
+Returns reference on inserted [cassette](YHVCassette) which can be used further in code.
 
 ##### [`+ (void)ejectCassette`](#-voidejectcassette)  
 
@@ -78,6 +103,13 @@ Before `request` will be passed to matcher, it will be passed through [`beforeRe
 }];
 ```
 
+#### PARAMETERS
+
+| Name    | Type         | Description |
+|:-------:|:------------:| ----------- |  
+| `identifier` | [`YHVConfiguration`](YHVConfiguration) | Reference on unique identifier of matcher, which can be used during VCR configuration (as value of [`matchers`](YHVConfiguration#property-nonatomic-nullable-copy-nsarray-matchers) field from [`YHVConfiguration`](YHVConfiguration). |  
+| `block` | [`YHVMatcherBlock`](Request-matcher-block) | Reference on matcher block which will be called when new request should be matched. |  
+
 ##### [`+ (void)unregisterMatcher:(NSString *)identifier`](#-voidunregistermatchernsstring-identifier)  
 
 Unregister custom matcher by it's identifier.  
@@ -88,3 +120,9 @@ This method can't be used to remove following default matchers: `YHVMatcher.meth
 // Remove previously added matcher.
 [YHVVCR unregisterMatcher:@"hostAndPort"];
 ```
+
+#### PARAMETERS
+
+| Name    | Type         | Description |
+|:-------:|:------------:| ----------- |  
+| `identifier` | [`YHVConfiguration`](YHVConfiguration) | Reference on unique identifier of matcher, with which it was [registered](#-voidunregistermatchernsstring-identifier) before. |  

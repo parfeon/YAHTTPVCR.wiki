@@ -12,7 +12,7 @@ Block signature shown below:
 
 | Name    | Type         | Description |
 |:-------:|:------------:| ----------- |  
-| `request` | NSURLRequest | Reference on request for which POST body filtering has been performed. |  
+| `request` | `NSURLRequest` | Reference on request for which POST body filtering has been performed. |  
 
 #### RETURNS
 

@@ -5,7 +5,7 @@ This block can be provided during VCR configuration to make it possible to remov
 Block signature shown below: 
 
 ```objc
-typedef NSString * (^YHVPathFilterBlock)(NSURLRequest *request);
+^ NSString * (NSURLRequest *request);
 ```  
 
 #### PARAMETERS

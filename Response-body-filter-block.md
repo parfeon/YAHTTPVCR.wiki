@@ -12,9 +12,9 @@ Block signature shown below:
 
 | Name    | Type         | Description |
 |:-------:|:------------:| ----------- |  
-| `request` | NSURLRequest | Reference on request for which `response` has been received. |  
-| `response` | NSHTTPURLResponse | Reference on response for which body filtering has been performed. |  
-| `data` | NSData | Reference on bytes which is about to be stored / matched. |  
+| `request` | `NSURLRequest` | Reference on request for which `response` has been received. |  
+| `response` | `NSHTTPURLResponse` | Reference on response for which body filtering has been performed. |  
+| `data` | `NSData` | Reference on bytes which is about to be stored / matched. |  
 
 #### RETURNS
 

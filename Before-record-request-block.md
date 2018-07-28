@@ -5,7 +5,7 @@ This block can be provided during VCR configuration (instead of fixed filter map
 Block signature shown below: 
 
 ```objc
-^NSURLRequest * (NSURLRequest *request);
+^NSURLRequest * __nullable (NSURLRequest *request);
 ```  
 
 #### PARAMETERS

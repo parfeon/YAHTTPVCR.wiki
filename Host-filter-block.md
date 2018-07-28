@@ -5,7 +5,7 @@ This block can be provided during VCR configuration (instead of fixed list of ho
 Block signature shown below: 
 
 ```objc
-typedef BOOL (^YHVHostFilterBlock)(NSString *host);
+^BOOL (NSString *host);
 ```  
 
 #### PARAMETERS

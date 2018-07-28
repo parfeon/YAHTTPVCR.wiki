@@ -13,4 +13,4 @@ Block signature shown below:
 | Name    | Type         | Description |
 |:-------:|:------------:| ----------- |  
 | `request` | NSURLRequest | Reference on request for which headers filtering has been performed. |  
-| `queryParameters` | NSMutableDictionary | Reference on dictionary with request's headers which can be modified. |  
+| `headers` | NSMutableDictionary | Reference on dictionary with request's headers which can be modified. |  

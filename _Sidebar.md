@@ -1,5 +1,6 @@
 * [Home](home)
 * [Getting Started](get-started)
+* [Testing](YHVTestCase)
 * [Reference](YHVVCR)
   * [YHVVCR](YHVVCR)
     * [cassette](YHVVCR#property-class-nonatomic-readonly-strong-yhvcassette-cassette)

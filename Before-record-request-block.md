@@ -12,7 +12,7 @@ Block signature shown below:
 
 | Name    | Type         | Description |
 |:-------:|:------------:| ----------- |  
-| `request` | NSURLRequest | Reference on request (after running [`beforeRecordRequest`](YHVConfiguration#property-nonatomic-copy-yhvbeforerecordrequestblock-beforerecordrequest) which should be stored onto cassette. |  
+| `request` | `NSURLRequest` | Reference on request (after running [`beforeRecordRequest`](YHVConfiguration#property-nonatomic-copy-yhvbeforerecordrequestblock-beforerecordrequest) which should be stored onto cassette. |  
 
 #### RETURNS
 

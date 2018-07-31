@@ -5,14 +5,15 @@ This block can be provided during VCR configuration (instead of fixed filter map
 Block signature shown below: 
 
 ```objc
-^NSData * __nullable (NSURLRequest *request);
+^NSData * __nullable (NSURLRequest *request, NSData *body);
 ```  
 
 #### PARAMETERS
 
 | Name    | Type         | Description |
 |:-------:|:------------:| ----------- |  
-| `request` | `NSURLRequest` | Reference on request for which POST body filtering has been performed. |  
+| `request` | `NSURLRequest` | Reference on request for which POST body filtering has been performed. | 
+| `body` | `NSData` | Reference on data which should be filtered. |  
 
 #### RETURNS
 
